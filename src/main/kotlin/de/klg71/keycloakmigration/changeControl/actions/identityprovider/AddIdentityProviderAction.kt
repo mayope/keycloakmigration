@@ -20,6 +20,7 @@ class AddIdentityProviderAction(
     private val linkOnly: Boolean = false,
     private val firstBrokerLoginFlowAlias: String = "first broker login",
     private val postBrokerLoginFlowAlias: String = "",
+    private val hideOnLogin: Boolean? = null,
 ) : Action(realm) {
 
 
@@ -37,7 +38,8 @@ class AddIdentityProviderAction(
     private fun addIdentityProvider(): AddIdentityProvider =
         AddIdentityProvider(
             providerId, alias, displayName, enabled, config, trustEmail, storeToken, linkOnly,
-            firstBrokerLoginFlowAlias, postBrokerLoginFlowAlias
+            firstBrokerLoginFlowAlias, postBrokerLoginFlowAlias,
+            hideOnLogin = hideOnLogin
         )
 
     override fun undo() {

@@ -23,6 +23,7 @@ class UpdateIdentityProviderAction(
     private val linkOnly: Boolean? = null,
     private val firstBrokerLoginFlowAlias: String? = null,
     private val postBrokerLoginFlowAlias: String? = null,
+    private val hideOnLogin: Boolean? = null,
 ) : Action(realm) {
 
     private lateinit var identityProvider: IdentityProvider
@@ -30,7 +31,7 @@ class UpdateIdentityProviderAction(
     override fun execute() {
         if (client.identityProviderExistsByAlias(alias, realm())) {
             identityProvider = client.identityProvider(realm(), alias)
-            client.updateIdentityProvider(updateIdentityProvider(identityProvider), realm(), alias).apply {
+                client.updateIdentityProvider(updateIdentityProvider(identityProvider), realm(), alias).apply {
                 if (!isSuccessful()) {
                     throw KeycloakApiException(this.body().asReader().readText(), status())
                 }
@@ -43,7 +44,7 @@ class UpdateIdentityProviderAction(
     private fun updateIdentityProvider(idp: IdentityProvider): UpdateIdentityProvider =
         patchIdentityProvider(
             idp, providerId, alias, displayName, enabled, config, trustEmail, storeToken, linkOnly,
-            firstBrokerLoginFlowAlias, postBrokerLoginFlowAlias,
+            firstBrokerLoginFlowAlias, postBrokerLoginFlowAlias, hideOnLogin
         )
 
     override fun undo() {

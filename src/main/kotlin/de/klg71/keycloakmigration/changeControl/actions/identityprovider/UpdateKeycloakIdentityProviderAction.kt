@@ -28,7 +28,6 @@ class UpdateKeycloakIdentityProviderAction(
     private val forwardParameters: List<String>? = null,
     private val loginHint: Boolean? = null,
     private val disableUserInfo: Boolean? = null,
-    private val hideOnLoginPage: Boolean? = null,
     private val backchannelSupported: Boolean? = null,
     private val syncMode: String? = null,
     private val acceptsPromptsNoneForwardFromClient: String? = null,
@@ -41,6 +40,7 @@ class UpdateKeycloakIdentityProviderAction(
     private val linkOnly: Boolean? = null,
     private val firstBrokerLoginFlowAlias: String? = null,
     private val postBrokerLoginFlowAlias: String? = null,
+    private val hideOnLogin: Boolean? = null,
 ) : Action(realm) {
 
     private lateinit var identityProvider: IdentityProvider
@@ -48,7 +48,7 @@ class UpdateKeycloakIdentityProviderAction(
     override fun execute() {
         if (client.identityProviderExistsByAlias(alias, realm())) {
             identityProvider = client.identityProvider(realm(), alias)
-            client.updateIdentityProvider(updateKeycloakIdentityProvider(identityProvider), realm(), alias)
+                client.updateIdentityProvider(updateKeycloakIdentityProvider(identityProvider), realm(), alias)
                 .apply {
                     if (!isSuccessful()) {
                         throw KeycloakApiException(this.body().asReader().readText(),status())
@@ -76,7 +76,6 @@ class UpdateKeycloakIdentityProviderAction(
             forwardParameters,
             loginHint,
             disableUserInfo,
-            hideOnLoginPage,
             backchannelSupported,
             syncMode,
             acceptsPromptsNoneForwardFromClient,
@@ -90,6 +89,7 @@ class UpdateKeycloakIdentityProviderAction(
             linkOnly,
             firstBrokerLoginFlowAlias,
             postBrokerLoginFlowAlias,
+            hideOnLogin,
         )
 
     override fun undo() {

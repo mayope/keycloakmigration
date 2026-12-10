@@ -36,6 +36,9 @@ class DeleteIdentityProviderAction(
                     it.linkOnly,
                     it.firstBrokerLoginFlowAlias,
                     it.postBrokerLoginFlowAlias,
+                    it.hideOnLogin,
+                    it.addReadTokenRoleOnCreate,
+                    it.authenticateByDefault,
                 ), realm()
             )
             logger.warn("Readded deleted IdentityProvider: {}, you have to reset the clientSecret", alias)

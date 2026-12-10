@@ -14,6 +14,11 @@ data class UpdateIdentityProvider(
     val linkOnly: Boolean,
     val firstBrokerLoginFlowAlias: String,
     val postBrokerLoginFlowAlias: String,
+    // Carried from the existing provider unless the update sets them: Keycloak sets these to what an update
+    // sends, so leaving them out would reset them.
+    val hideOnLogin: Boolean? = null,
+    val addReadTokenRoleOnCreate: Boolean? = null,
+    val authenticateByDefault: Boolean? = null,
 )
 
 fun patchIdentityProvider(
@@ -28,6 +33,7 @@ fun patchIdentityProvider(
     linkOnly: Boolean?,
     firstBrokerLoginFlowAlias: String?,
     postBrokerLoginFlowAlias: String?,
+    hideOnLogin: Boolean? = null,
 ) = UpdateIdentityProvider(
     existingIdp.internalId,
     providerId ?: existingIdp.providerId,
@@ -40,6 +46,9 @@ fun patchIdentityProvider(
     linkOnly ?: existingIdp.linkOnly,
     firstBrokerLoginFlowAlias ?: existingIdp.firstBrokerLoginFlowAlias,
     postBrokerLoginFlowAlias ?: existingIdp.postBrokerLoginFlowAlias,
+    hideOnLogin ?: existingIdp.hideOnLogin,
+    existingIdp.addReadTokenRoleOnCreate,
+    existingIdp.authenticateByDefault,
 )
 
 fun patchIdpConfig(existingIdp: IdentityProvider, newConfig: Map<String, String>?): Map<String, String> {
@@ -63,6 +72,9 @@ fun fromExisting(
     idp.linkOnly,
     idp.firstBrokerLoginFlowAlias,
     idp.postBrokerLoginFlowAlias,
+    idp.hideOnLogin,
+    idp.addReadTokenRoleOnCreate,
+    idp.authenticateByDefault,
 )
 
 fun patchKeycloakIdentityProvider(
@@ -81,7 +93,6 @@ fun patchKeycloakIdentityProvider(
     forwardParameters: List<String>? = null,
     loginHint: Boolean? = null,
     disableUserInfo: Boolean? = null,
-    hideOnLoginPage: Boolean? = null,
     backchannelSupported: Boolean? = null,
     syncMode: String? = null,
     acceptsPromptNoneForwardFromClient: String? = null,
@@ -95,6 +106,7 @@ fun patchKeycloakIdentityProvider(
     linkOnly: Boolean? = null,
     firstBrokerLoginFlowAlias: String? = null,
     postBrokerLoginFlowAlias: String? = null,
+    hideOnLogin: Boolean? = null,
 ) = UpdateIdentityProvider(
     existingIdp.internalId,
     "keycloak-oidc",
@@ -113,7 +125,6 @@ fun patchKeycloakIdentityProvider(
         disableUserInfo,
         forwardParameters,
         guiOrder,
-        hideOnLoginPage,
         issuer,
         loginHint,
         logoutUrl,
@@ -129,6 +140,9 @@ fun patchKeycloakIdentityProvider(
     linkOnly ?: existingIdp.linkOnly,
     firstBrokerLoginFlowAlias ?: existingIdp.firstBrokerLoginFlowAlias,
     postBrokerLoginFlowAlias ?: existingIdp.postBrokerLoginFlowAlias,
+    hideOnLogin ?: existingIdp.hideOnLogin,
+    existingIdp.addReadTokenRoleOnCreate,
+    existingIdp.authenticateByDefault,
 )
 
 private fun patchKeycloakIdpConfig(
@@ -143,7 +157,6 @@ private fun patchKeycloakIdpConfig(
     disableUserInfo: Boolean?,
     forwardParameters: List<String>?,
     guiOrder: String?,
-    hideOnLoginPage: Boolean?,
     issuer: String?,
     loginHint: Boolean?,
     logoutUrl: String?,
@@ -167,7 +180,6 @@ private fun patchKeycloakIdpConfig(
     disableUserInfo?.let { config.put("disableUserInfo", it.toString().lowercase()) }
     forwardParameters?.let { config.put("forwardParameters", it.joinToString(",")) }
     guiOrder?.let { config.put("guiOrder", it) }
-    hideOnLoginPage?.let { config.put("hideOnLoginPage", it.toString().lowercase()) }
     issuer?.let { config.put("issuer", it) }
     loginHint?.let { config.put("loginHint", it.toString().lowercase()) }
     logoutUrl?.let { config.put("logoutUrl", it) }

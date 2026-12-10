@@ -27,7 +27,7 @@ Adds a keycloak identity provider.
 - forwardParameters: List<String>, optional, default = emptyList()
 - loginHint: Boolean, optional, default = false
 - disableUserInfo: Boolean, optional, default = false
-- hideOnLoginPage: Boolean, optional, default = false
+- hideOnLogin: Boolean, optional, default = false. Hides the provider on the login page (Keycloak 26.0.0+)
 - backchannelSupported: Boolean, optional, default = false
 - syncMode: String, optional, default = "IMPORT"
 - acceptsPromptsNoneForwardFromClient: String, optional, default = ""
@@ -54,7 +54,7 @@ changes:
       tokenUrl: https://tokenUrl
       clientId: clientId
       clientSecret: clientSecret
-      hideOnLoginPage: true
+      hideOnLogin: true
       backchannelSupported: true
       trustEmail: true
       storeToken: true
@@ -79,7 +79,7 @@ Updates given fields of an existing keycloak identity provider but leaves all no
 - forwardParameters: List<String>, optional
 - loginHint: Boolean, optional
 - disableUserInfo: Boolean, optional
-- hideOnLoginPage: Boolean, optional
+- hideOnLogin: Boolean, optional. Hides the provider on the login page (Keycloak 26.0.0+)
 - backchannelSupported: Boolean, optional
 - syncMode: String, optional
 - acceptsPromptsNoneForwardFromClient: String, optional
@@ -123,8 +123,8 @@ changes:
       providerId: keycloak-oidc
       trustEmail: true
       storeToken: true
+      hideOnLogin: true
       config:
-        hideOnLoginPage: true
         backchannelSupported: true
         authorizationUrl: https://authUrl
         tokenUrl: https://tokenUrl
@@ -158,7 +158,6 @@ Specific IdentityProvider actions (e.g. for Keycloak) are listed below
   - disableUserInfo
   - forwardParameters
   - guiOrder
-  - hideOnLoginPage
   - issuer
   - loginHint
   - logoutUrl
@@ -176,6 +175,7 @@ Specific IdentityProvider actions (e.g. for Keycloak) are listed below
 - linkOnly: Boolean, optional, default = false
 - firstBrokerLoginFlowAlias: String, optional, default = "first broker login"
 - postBrokerLoginFlowAlias: String, optional, default = ""
+- hideOnLogin: Boolean, optional. Hides the provider on the login page (Keycloak 26.0.0+)
 
 ### Example
 ```yaml
@@ -188,8 +188,8 @@ changes:
       providerId: keycloak-oidc
       trustEmail: true
       storeToken: true
+      hideOnLogin: true
       config:
-        hideOnLoginPage: true
         backchannelSupported: true
         authorizationUrl: https://authUrl
         tokenUrl: https://tokenUrl
@@ -222,7 +222,6 @@ Specific IdentityProvider actions (e.g. for Keycloak) are listed below
   - disableUserInfo
   - forwardParameters
   - guiOrder
-  - hideOnLoginPage
   - issuer
   - loginHint
   - logoutUrl
@@ -240,6 +239,7 @@ Specific IdentityProvider actions (e.g. for Keycloak) are listed below
 - linkOnly: Boolean, optional
 - firstBrokerLoginFlowAlias: String, optional
 - postBrokerLoginFlowAlias: String, optional
+- hideOnLogin: Boolean, optional. Hides the provider on the login page (Keycloak 26.0.0+)
 
 ### Example
 ```yaml

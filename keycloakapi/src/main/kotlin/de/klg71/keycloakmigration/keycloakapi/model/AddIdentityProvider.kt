@@ -11,6 +11,9 @@ data class AddIdentityProvider(
     val linkOnly: Boolean,
     val firstBrokerLoginFlowAlias: String,
     val postBrokerLoginFlowAlias: String,
+    val hideOnLogin: Boolean? = null,
+    val addReadTokenRoleOnCreate: Boolean? = null,
+    val authenticateByDefault: Boolean? = null,
 )
 
 fun addKeycloakIdentityProvider(
@@ -28,7 +31,6 @@ fun addKeycloakIdentityProvider(
     forwardParameters: List<String> = emptyList(),
     loginHint: Boolean = false,
     disableUserInfo: Boolean = false,
-    hideOnLoginPage: Boolean = false,
     backchannelSupported: Boolean = false,
     syncMode: String = "IMPORT",
     acceptsPromptNoneForwardFromClient: String = "",
@@ -42,6 +44,7 @@ fun addKeycloakIdentityProvider(
     linkOnly: Boolean = false,
     firstBrokerLoginFlowAlias: String = "first broker login",
     postBrokerLoginFlowAlias: String = "",
+    hideOnLogin: Boolean? = null,
 ) = AddIdentityProvider(
     "keycloak-oidc", alias, displayName, enabled, mapOf(
         "acceptsPromptNoneForwardFromClient" to acceptsPromptNoneForwardFromClient,
@@ -54,7 +57,6 @@ fun addKeycloakIdentityProvider(
         "disableUserInfo" to disableUserInfo.toString().lowercase(),
         "forwardParameters" to forwardParameters.joinToString(","),
         "guiOrder" to guiOrder,
-        "hideOnLoginPage" to hideOnLoginPage.toString().lowercase(),
         "issuer" to issuer,
         "loginHint" to loginHint.toString().lowercase(),
         "logoutUrl" to logoutUrl,
@@ -65,5 +67,6 @@ fun addKeycloakIdentityProvider(
         "userInfoUrl" to userInfoUrl,
         "validateSignature" to validateSignature
     ), trustEmail, storeToken, linkOnly, firstBrokerLoginFlowAlias, postBrokerLoginFlowAlias,
+    hideOnLogin
 )
 
