@@ -14,5 +14,10 @@ data class IdentityProvider(
     val linkOnly: Boolean,
     val firstBrokerLoginFlowAlias: String="",
     val postBrokerLoginFlowAlias: String="",
+    // Top-level since Keycloak 26.0.0 (hideOnLogin was the config key hideOnLoginPage). Optional, so older
+    // servers still read; kept so that an update writes them back instead of resetting them.
+    val hideOnLogin: Boolean? = null,
+    val addReadTokenRoleOnCreate: Boolean? = null,
+    val authenticateByDefault: Boolean? = null,
 )
 
