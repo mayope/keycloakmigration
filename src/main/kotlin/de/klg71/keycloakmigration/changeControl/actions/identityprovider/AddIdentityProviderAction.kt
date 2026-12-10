@@ -6,8 +6,6 @@ import de.klg71.keycloakmigration.keycloakapi.KeycloakApiException
 import de.klg71.keycloakmigration.keycloakapi.identityProviderExistsByAlias
 import de.klg71.keycloakmigration.keycloakapi.isSuccessful
 import de.klg71.keycloakmigration.keycloakapi.model.AddIdentityProvider
-import de.klg71.keycloakmigration.keycloakapi.model.LEGACY_HIDE_ON_LOGIN
-import de.klg71.keycloakmigration.keycloakapi.model.resolveHideOnLogin
 
 @Suppress("LongParameterList")
 class AddIdentityProviderAction(
@@ -30,7 +28,6 @@ class AddIdentityProviderAction(
         if (client.identityProviderExistsByAlias(alias, realm())) {
             throw MigrationException("Identity Provider with alias: $alias already exists in realm: ${realm()}!")
         }
-        warnIfLegacyHideOnLogin()
         client.addIdentityProvider(addIdentityProvider(), realm()).apply {
             if (!isSuccessful()) {
                 throw KeycloakApiException(this.body().asReader().readText(),status())
@@ -40,17 +37,10 @@ class AddIdentityProviderAction(
 
     private fun addIdentityProvider(): AddIdentityProvider =
         AddIdentityProvider(
-            providerId, alias, displayName, enabled, config - LEGACY_HIDE_ON_LOGIN, trustEmail, storeToken, linkOnly,
+            providerId, alias, displayName, enabled, config, trustEmail, storeToken, linkOnly,
             firstBrokerLoginFlowAlias, postBrokerLoginFlowAlias,
-            hideOnLogin = resolveHideOnLogin(hideOnLogin, config)
+            hideOnLogin = hideOnLogin
         )
-
-    private fun warnIfLegacyHideOnLogin() {
-        if (LEGACY_HIDE_ON_LOGIN in config) {
-            LOG.warn("$alias: hideOnLoginPage is deprecated, use hideOnLogin. Keycloak 26.0.0 moved the setting " +
-                "out of the identity provider's config.")
-        }
-    }
 
     override fun undo() {
         client.identityProviders(realm()).find {

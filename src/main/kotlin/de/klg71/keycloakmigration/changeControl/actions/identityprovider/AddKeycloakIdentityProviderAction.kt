@@ -24,7 +24,6 @@ class AddKeycloakIdentityProviderAction(
     private val forwardParameters: List<String> = emptyList(),
     private val loginHint: Boolean = false,
     private val disableUserInfo: Boolean = false,
-    private val hideOnLoginPage: Boolean? = null,
     private val backchannelSupported: Boolean = false,
     private val syncMode: String = "IMPORT",
     private val acceptsPromptsNoneForwardFromClient: String = "",
@@ -45,7 +44,6 @@ class AddKeycloakIdentityProviderAction(
         if (client.identityProviderExistsByAlias(alias, realm())) {
             throw MigrationException("Identity Provider with alias: $alias already exists in realm: ${realm()}!")
         }
-        warnIfLegacyHideOnLogin()
         client.addIdentityProvider(addIdentityProvider(), realm())
     }
 
@@ -53,18 +51,11 @@ class AddKeycloakIdentityProviderAction(
         addKeycloakIdentityProvider(
             authorizationUrl, tokenUrl,
             alias, clientId, clientSecret, clientAuthMethod, logoutUrl, userInfoUrl, issuer, defaultScopes,
-            validateSignature, forwardParameters, loginHint, disableUserInfo, hideOnLoginPage, backchannelSupported,
+            validateSignature, forwardParameters, loginHint, disableUserInfo, backchannelSupported,
             syncMode, acceptsPromptsNoneForwardFromClient, uiLocales, displayName, guiOrder, enabled, trustEmail,
             useJwksUrl, storeToken, linkOnly,
             firstBrokerLoginFlowAlias, postBrokerLoginFlowAlias, hideOnLogin
         )
-
-    private fun warnIfLegacyHideOnLogin() {
-        if (hideOnLoginPage != null) {
-            LOG.warn("$alias: hideOnLoginPage is deprecated, use hideOnLogin. Keycloak 26.0.0 moved the setting " +
-                "out of the identity provider's config.")
-        }
-    }
 
     override fun undo() {
         client.identityProviders(realm()).find {

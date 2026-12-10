@@ -27,8 +27,7 @@ Adds a keycloak identity provider.
 - forwardParameters: List<String>, optional, default = emptyList()
 - loginHint: Boolean, optional, default = false
 - disableUserInfo: Boolean, optional, default = false
-- hideOnLogin: Boolean, optional, default = false. Hides the provider on the login page
-- hideOnLoginPage: Boolean, optional. **Deprecated**, use `hideOnLogin` (Keycloak 26.0.0 moved the setting out of the identity provider's config). Used when `hideOnLogin` is not given, and logs a warning
+- hideOnLogin: Boolean, optional, default = false. Hides the provider on the login page (Keycloak 26.0.0+)
 - backchannelSupported: Boolean, optional, default = false
 - syncMode: String, optional, default = "IMPORT"
 - acceptsPromptsNoneForwardFromClient: String, optional, default = ""
@@ -80,8 +79,7 @@ Updates given fields of an existing keycloak identity provider but leaves all no
 - forwardParameters: List<String>, optional
 - loginHint: Boolean, optional
 - disableUserInfo: Boolean, optional
-- hideOnLogin: Boolean, optional. Hides the provider on the login page
-- hideOnLoginPage: Boolean, optional. **Deprecated**, use `hideOnLogin` (Keycloak 26.0.0 moved the setting out of the identity provider's config). Used when `hideOnLogin` is not given, and logs a warning
+- hideOnLogin: Boolean, optional. Hides the provider on the login page (Keycloak 26.0.0+)
 - backchannelSupported: Boolean, optional
 - syncMode: String, optional
 - acceptsPromptsNoneForwardFromClient: String, optional
@@ -160,7 +158,6 @@ Specific IdentityProvider actions (e.g. for Keycloak) are listed below
   - disableUserInfo
   - forwardParameters
   - guiOrder
-  - hideOnLoginPage: **deprecated**, use the `hideOnLogin` parameter (Keycloak 26.0.0 moved the setting out of the identity provider's config). Still read when `hideOnLogin` is not given, with a warning
   - issuer
   - loginHint
   - logoutUrl
@@ -178,7 +175,7 @@ Specific IdentityProvider actions (e.g. for Keycloak) are listed below
 - linkOnly: Boolean, optional, default = false
 - firstBrokerLoginFlowAlias: String, optional, default = "first broker login"
 - postBrokerLoginFlowAlias: String, optional, default = ""
-- hideOnLogin: Boolean, optional. Hides the provider on the login page
+- hideOnLogin: Boolean, optional. Hides the provider on the login page (Keycloak 26.0.0+)
 
 ### Example
 ```yaml
@@ -225,7 +222,6 @@ Specific IdentityProvider actions (e.g. for Keycloak) are listed below
   - disableUserInfo
   - forwardParameters
   - guiOrder
-  - hideOnLoginPage: **deprecated**, use the `hideOnLogin` parameter (Keycloak 26.0.0 moved the setting out of the identity provider's config). Still read when `hideOnLogin` is not given, with a warning
   - issuer
   - loginHint
   - logoutUrl
@@ -243,7 +239,7 @@ Specific IdentityProvider actions (e.g. for Keycloak) are listed below
 - linkOnly: Boolean, optional
 - firstBrokerLoginFlowAlias: String, optional
 - postBrokerLoginFlowAlias: String, optional
-- hideOnLogin: Boolean, optional. Hides the provider on the login page
+- hideOnLogin: Boolean, optional. Hides the provider on the login page (Keycloak 26.0.0+)
 
 ### Example
 ```yaml

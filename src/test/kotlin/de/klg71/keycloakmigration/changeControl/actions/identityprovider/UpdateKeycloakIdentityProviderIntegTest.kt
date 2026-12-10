@@ -57,7 +57,7 @@ class UpdateKeycloakIdentityProviderIntegTest : AbstractIntegrationTest() {
     fun testUpdateKeycloakIdentityProvider_keepsHideOnLogin() {
         AddKeycloakIdentityProviderAction(
             testRealm, "test", "https://testUrl", "https://tokenUrl", "clientId", "clientSecret",
-            hideOnLoginPage = true
+            hideOnLogin = true
         ).executeIt()
         assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isTrue()
 
@@ -80,9 +80,6 @@ class UpdateKeycloakIdentityProviderIntegTest : AbstractIntegrationTest() {
 
         UpdateKeycloakIdentityProviderAction(testRealm, "test", hideOnLogin = false).executeIt()
         assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isFalse()
-
-        UpdateKeycloakIdentityProviderAction(testRealm, "test", hideOnLoginPage = true).executeIt()
-        assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isTrue()
     }
 
     @Test

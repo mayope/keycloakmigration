@@ -31,8 +31,6 @@ fun addKeycloakIdentityProvider(
     forwardParameters: List<String> = emptyList(),
     loginHint: Boolean = false,
     disableUserInfo: Boolean = false,
-    // Deprecated: Keycloak 26.0.0 moved it to the top-level hideOnLogin. Used when hideOnLogin is not given.
-    hideOnLoginPage: Boolean? = null,
     backchannelSupported: Boolean = false,
     syncMode: String = "IMPORT",
     acceptsPromptNoneForwardFromClient: String = "",
@@ -69,6 +67,6 @@ fun addKeycloakIdentityProvider(
         "userInfoUrl" to userInfoUrl,
         "validateSignature" to validateSignature
     ), trustEmail, storeToken, linkOnly, firstBrokerLoginFlowAlias, postBrokerLoginFlowAlias,
-    hideOnLogin ?: hideOnLoginPage ?: false
+    hideOnLogin
 )
 

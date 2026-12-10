@@ -28,7 +28,6 @@ class UpdateKeycloakIdentityProviderAction(
     private val forwardParameters: List<String>? = null,
     private val loginHint: Boolean? = null,
     private val disableUserInfo: Boolean? = null,
-    private val hideOnLoginPage: Boolean? = null,
     private val backchannelSupported: Boolean? = null,
     private val syncMode: String? = null,
     private val acceptsPromptsNoneForwardFromClient: String? = null,
@@ -49,8 +48,7 @@ class UpdateKeycloakIdentityProviderAction(
     override fun execute() {
         if (client.identityProviderExistsByAlias(alias, realm())) {
             identityProvider = client.identityProvider(realm(), alias)
-            warnIfLegacyHideOnLogin()
-            client.updateIdentityProvider(updateKeycloakIdentityProvider(identityProvider), realm(), alias)
+                client.updateIdentityProvider(updateKeycloakIdentityProvider(identityProvider), realm(), alias)
                 .apply {
                     if (!isSuccessful()) {
                         throw KeycloakApiException(this.body().asReader().readText(),status())
@@ -78,7 +76,6 @@ class UpdateKeycloakIdentityProviderAction(
             forwardParameters,
             loginHint,
             disableUserInfo,
-            hideOnLoginPage,
             backchannelSupported,
             syncMode,
             acceptsPromptsNoneForwardFromClient,
@@ -94,13 +91,6 @@ class UpdateKeycloakIdentityProviderAction(
             postBrokerLoginFlowAlias,
             hideOnLogin,
         )
-
-    private fun warnIfLegacyHideOnLogin() {
-        if (hideOnLoginPage != null) {
-            LOG.warn("$alias: hideOnLoginPage is deprecated, use hideOnLogin. Keycloak 26.0.0 moved the setting " +
-                "out of the identity provider's config.")
-        }
-    }
 
     override fun undo() {
         client.updateIdentityProvider(fromExisting(identityProvider), realm(), alias)
