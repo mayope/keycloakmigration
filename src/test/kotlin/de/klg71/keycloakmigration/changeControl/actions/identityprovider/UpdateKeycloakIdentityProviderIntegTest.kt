@@ -69,6 +69,23 @@ class UpdateKeycloakIdentityProviderIntegTest : AbstractIntegrationTest() {
     }
 
     @Test
+    fun testUpdateKeycloakIdentityProvider_hideOnLogin() {
+        AddKeycloakIdentityProviderAction(
+            testRealm, "test", "https://testUrl", "https://tokenUrl", "clientId", "clientSecret",
+            hideOnLogin = true
+        ).executeIt()
+        val added = client.identityProvider(testRealm, "test")
+        assertThat(added.hideOnLogin).isTrue()
+        assertThat(added.config).doesNotContainKey("hideOnLoginPage")
+
+        UpdateKeycloakIdentityProviderAction(testRealm, "test", hideOnLogin = false).executeIt()
+        assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isFalse()
+
+        UpdateKeycloakIdentityProviderAction(testRealm, "test", hideOnLoginPage = true).executeIt()
+        assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isTrue()
+    }
+
+    @Test
     fun testUpdateKeycloakIdentityProvider_undo() {
         val authUrl = "https://testUrl"
         val tokenUrl = "https://tokenUrl"

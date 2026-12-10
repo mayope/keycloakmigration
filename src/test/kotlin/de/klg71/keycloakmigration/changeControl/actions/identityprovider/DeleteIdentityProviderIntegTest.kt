@@ -34,4 +34,18 @@ class DeleteIdentityProviderIntegTest : AbstractIntegrationTest() {
         DeleteIdentityProviderAction(testRealm, "test").executeIt()
         assertThat(client.identityProviders(testRealm).size).isZero()
     }
+
+    @Test
+    fun testDeleteIdentityProvider_undoKeepsHideOnLogin() {
+        val config = mapOf(
+            "authorizationUrl" to "https://testUrl",
+            "tokenUrl" to "https://testUrl"
+        )
+        AddIdentityProviderAction(testRealm, "test", "keycloak-oidc", config, hideOnLogin = true).executeIt()
+        val deleteAction = DeleteIdentityProviderAction(testRealm, "test")
+        deleteAction.executeIt()
+        deleteAction.undoIt()
+
+        assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isTrue()
+    }
 }

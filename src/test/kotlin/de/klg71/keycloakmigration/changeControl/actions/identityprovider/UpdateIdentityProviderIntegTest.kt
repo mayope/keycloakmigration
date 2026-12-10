@@ -127,6 +127,41 @@ class UpdateIdentityProviderIntegTest : AbstractIntegrationTest() {
     }
 
     @Test
+    fun testHideOnLogin_field() {
+        val config = mapOf(
+            "authorizationUrl" to "https://testUrl",
+            "tokenUrl" to "https://testUrl"
+        )
+        AddIdentityProviderAction(testRealm, "test", "keycloak-oidc", config, hideOnLogin = true).executeIt()
+        assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isTrue()
+
+        val updateAction = UpdateIdentityProviderAction(testRealm, "test", hideOnLogin = false)
+        updateAction.executeIt()
+        assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isFalse()
+
+        updateAction.undoIt()
+        assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isTrue()
+    }
+
+    @Test
+    fun testHideOnLogin_fieldWinsOverDeprecatedConfigKey() {
+        val config = mapOf(
+            "authorizationUrl" to "https://testUrl",
+            "tokenUrl" to "https://testUrl",
+            "hideOnLoginPage" to "true"
+        )
+        AddIdentityProviderAction(testRealm, "test", "keycloak-oidc", config, hideOnLogin = false).executeIt()
+        assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isFalse()
+
+        UpdateIdentityProviderAction(
+            testRealm, "test", config = mapOf("hideOnLoginPage" to "false"), hideOnLogin = true
+        ).executeIt()
+        val updated = client.identityProvider(testRealm, "test")
+        assertThat(updated.hideOnLogin).isTrue()
+        assertThat(updated.config).doesNotContainKey("hideOnLoginPage")
+    }
+
+    @Test
     fun testUpdateIdentityProvider_not_existing() {
         val config = mapOf(
             "authorizationUrl" to "https://testUrl",
