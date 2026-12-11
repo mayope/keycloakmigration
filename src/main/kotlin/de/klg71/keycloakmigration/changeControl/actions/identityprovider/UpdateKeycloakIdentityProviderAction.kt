@@ -48,7 +48,7 @@ class UpdateKeycloakIdentityProviderAction(
     override fun execute() {
         if (client.identityProviderExistsByAlias(alias, realm())) {
             identityProvider = client.identityProvider(realm(), alias)
-                client.updateIdentityProvider(updateKeycloakIdentityProvider(identityProvider), realm(), alias)
+            client.updateIdentityProvider(updateKeycloakIdentityProvider(identityProvider), realm(), alias)
                 .apply {
                     if (!isSuccessful()) {
                         throw KeycloakApiException(this.body().asReader().readText(),status())

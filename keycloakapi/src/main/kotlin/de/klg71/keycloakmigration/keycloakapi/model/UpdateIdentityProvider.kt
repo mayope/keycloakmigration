@@ -16,6 +16,10 @@ data class UpdateIdentityProvider(
     val postBrokerLoginFlowAlias: String,
     // Carried from the existing provider unless the update sets them: Keycloak sets these to what an update
     // sends, so leaving them out would reset them.
+    // An update sends both this hideOnLogin and config, which may still hold the older hideOnLoginPage key. If
+    // the two disagree, Keycloak decides which wins, not this code: on 26.7.3 config's hideOnLoginPage does
+    // (UpdateIdentityProviderIntegTest.testUpdateIdentityProvider_setsHideOnLogin relies on that), and another
+    // version may differ.
     val hideOnLogin: Boolean? = null,
     val addReadTokenRoleOnCreate: Boolean? = null,
     val authenticateByDefault: Boolean? = null,

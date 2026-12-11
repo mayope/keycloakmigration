@@ -119,7 +119,8 @@ class UpdateIdentityProviderIntegTest : AbstractIntegrationTest() {
             "tokenUrl" to "https://testUrl"
         )
         AddIdentityProviderAction(testRealm, "test", "keycloak-oidc", config).executeIt()
-        assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isNotEqualTo(true)
+        // Not hidden yet: Keycloak 26.7.3 leaves hideOnLogin out (null) for a provider created without it
+        assertThat(client.identityProvider(testRealm, "test").hideOnLogin).isIn(null, false)
 
         UpdateIdentityProviderAction(testRealm, "test", config = mapOf("hideOnLoginPage" to "true")).executeIt()
 
